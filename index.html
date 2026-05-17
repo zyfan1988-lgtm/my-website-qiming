@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>周易起名 - 命理五行起名系统</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">周易起名</h1>
+      <p class="subtitle">命理五行起名系统 · 基于子平命理</p>
+    </header>
+
+    <main class="main">
+      <!-- 输入区域 -->
+      <section class="input-section">
+        <h2 class="section-title">输入信息</h2>
+        <form id="birthForm" class="form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="surname">姓氏</label>
+              <input type="text" id="surname" placeholder="请输入姓氏" maxlength="2">
+            </div>
+            <div class="form-group">
+              <label for="generation">辈分字</label>
+              <input type="text" id="generation" placeholder="家族辈分字（可选）" maxlength="1">
+            </div>
+            <div class="form-group">
+              <label for="givenName">名字</label>
+              <input type="text" id="givenName" placeholder="名字（可选）" maxlength="2">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="gender">性别</label>
+              <select id="gender">
+                <option value="">请选择</option>
+                <option value="male">男</option>
+                <option value="female">女</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calendarType">历法</label>
+              <select id="calendarType">
+                <option value="solar">阳历（公历）</option>
+                <option value="lunar">农历（阴历）</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="year">出生年</label>
+              <select id="year"></select>
+            </div>
+            <div class="form-group">
+              <label for="month">出生月</label>
+              <select id="month"></select>
+            </div>
+            <div class="form-group">
+              <label for="day">出生日</label>
+              <select id="day"></select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hour">出生时辰</label>
+              <select id="hour"></select>
+            </div>
+            <div class="form-group" id="leapMonthGroup" style="display:none;">
+              <label for="leapMonth">闰月</label>
+              <select id="leapMonth">
+                <option value="">否</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">开始分析</button>
+        </form>
+      </section>
+
+      <!-- 结果展示区域 -->
+      <section id="resultSection" class="result-section hidden">
+        <!-- 八字展示 -->
+        <div class="bazi-display">
+          <h3 class="section-title">八字命盘</h3>
+          <div class="bazi-grid">
+            <div class="bazi-column header-col">
+              <span>年柱</span>
+            </div>
+            <div class="bazi-column header-col">
+              <span>月柱</span>
+            </div>
+            <div class="bazi-column header-col">
+              <span>日柱</span>
+            </div>
+            <div class="bazi-column header-col">
+              <span>时柱</span>
+            </div>
+          </div>
+          <div class="bazi-grid">
+            <div class="bazi-column">
+              <span id="yearZhu" class="bazi-char">-</span>
+              <span id="yearGan" class="bazi-gan">-</span>
+            </div>
+            <div class="bazi-column">
+              <span id="monthZhu" class="bazi-char">-</span>
+              <span id="monthGan" class="bazi-gan">-</span>
+            </div>
+            <div class="bazi-column">
+              <span id="dayZhu" class="bazi-char">-</span>
+              <span id="dayGan" class="bazi-gan">-</span>
+            </div>
+            <div class="bazi-column">
+              <span id="hourZhu" class="bazi-char">-</span>
+              <span id="hourGan" class="bazi-gan">-</span>
+            </div>
+          </div>
+          <div class="bazi-info">
+            <div class="info-item">
+              <span class="label">日主</span>
+              <span id="dayMaster" class="value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="label">五行</span>
+              <span id="dayWuXing" class="value">-</span>
+            </div>
+            <div class="info-item">
+              <span class="label">命局强弱</span>
+              <span id="strength" class="value">-</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 十神信息 -->
+        <div class="shishen-display">
+          <h3 class="section-title">十神配置</h3>
+          <div id="shishenGrid" class="shishen-grid">
+            <!-- 十神数据会动态插入 -->
+          </div>
+        </div>
+
+        <!-- 用神分析 -->
+        <div class="yongshen-display">
+          <h3 class="section-title">用神分析</h3>
+          <div class="yongshen-box">
+            <div class="yongshen-section">
+              <h4>宜用五行</h4>
+              <div id="yongShenGood" class="wu-xing-tags good">
+                <!-- 标签动态插入 -->
+              </div>
+            </div>
+            <div class="yongshen-section">
+              <h4>忌用五行</h4>
+              <div id="yongShenAvoid" class="wu-xing-tags avoid">
+                <!-- 标签动态插入 -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 姓氏分析 -->
+        <div class="surname-display">
+          <h3 class="section-title">姓氏分析</h3>
+          <div id="surnameAnalysis" class="surname-analysis">
+            <!-- 姓氏分析内容动态插入 -->
+          </div>
+        </div>
+
+        <!-- 推荐名字 -->
+        <div class="names-display">
+          <h3 class="section-title">推荐名字</h3>
+          <div id="namesList" class="names-list">
+            <!-- 名字列表动态插入 -->
+          </div>
+        </div>
+
+        <!-- 详细分析 -->
+        <div class="analysis-display">
+          <h3 class="section-title">命理分析</h3>
+          <div id="analysisContent" class="analysis-content">
+            <!-- 分析内容动态插入 -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>本系统基于中国传统命理学，仅供娱乐参考</p>
+    </footer>
+  </div>
+
+  <script src="bazi.js"></script>
+  <script src="app.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
